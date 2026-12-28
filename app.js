@@ -391,6 +391,39 @@ $("clearDialogueButton").addEventListener("click", () => {
   renderDialogueLines();
   saveDialogueLines();
 });
+$("exportCharacterScriptsButton").addEventListener("click", () => {
+  if (!dialogueLines.length) {
+    $("dialogueLineCount").textContent = "Add dialogue before exporting";
+    return;
+  }
+  const grouped = new Map();
+  dialogueLines.forEach(line => {
+    const key = line.speakerName || "Character";
+    if (!grouped.has(key)) grouped.set(key, []);
+    grouped.get(key).push(line);
+  });
+  const script = Array.from(grouped.entries()).map(([name, lines]) => {
+    const first = lines[0];
+    return "CHARACTER: " + name +
+      "\\nROLE: " + (first.role || "Custom") +
+      "\\nGENDER: " + (first.gender || "male") +
+      "\\nVOICE: " + (first.voice || "Unassigned") +
+      "\\nACCENT: " + (first.accent || "Standard Tamil") +
+      "\\nSTYLE: " + (first.style || "Natural") +
+      "\\n\\n" + lines.map(line => line.text).join("\\n\\n") + "\\n\\n" +
+      "=".repeat(48);
+  }).join("\\n\\n");
+  const blob = new Blob([script], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "nk-voice-station-character-scripts.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+  $("dialogueLineCount").textContent = grouped.size + " character scripts exported";
+});
 $("exportDialogueButton").addEventListener("click", () => {
   if (!dialogueLines.length) {
     $("dialogueLineCount").textContent = "Add dialogue before exporting";
