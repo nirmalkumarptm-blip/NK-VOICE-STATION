@@ -405,14 +405,14 @@ $("exportCharacterScriptsButton").addEventListener("click", () => {
   const script = Array.from(grouped.entries()).map(([name, lines]) => {
     const first = lines[0];
     return "CHARACTER: " + name +
-      "\\nROLE: " + (first.role || "Custom") +
-      "\\nGENDER: " + (first.gender || "male") +
-      "\\nVOICE: " + (first.voice || "Unassigned") +
-      "\\nACCENT: " + (first.accent || "Standard Tamil") +
-      "\\nSTYLE: " + (first.style || "Natural") +
-      "\\n\\n" + lines.map(line => line.text).join("\\n\\n") + "\\n\\n" +
+      "\nROLE: " + (first.role || "Custom") +
+      "\nGENDER: " + (first.gender || "male") +
+      "\nVOICE: " + (first.voice || "Unassigned") +
+      "\nACCENT: " + (first.accent || "Standard Tamil") +
+      "\nSTYLE: " + (first.style || "Natural") +
+      "\n\n" + lines.map(line => line.text).join("\n\n") + "\n\n" +
       "=".repeat(48);
-  }).join("\\n\\n");
+  }).join("\n\n");
   const blob = new Blob([script], {type:"text/plain;charset=utf-8"});
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
