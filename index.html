@@ -92,6 +92,17 @@
   <div class="character-toolbar"><div><span class="live-dot"></span><strong>Character voice assignments</strong><p>Create a cast and keep each character's voice settings together on this device.</p></div><button class="add-character-button" id="addCharacterButton">＋ Add character</button></div>
   <div class="character-list" id="characterList"></div>
   <div class="character-footer"><span id="characterCount">0 characters</span><span>Saved locally in this browser</span></div>
+</div><div class="dialogue-studio hidden" id="dialogueStudio">
+  <div class="dialogue-toolbar"><div><span class="live-dot"></span><strong>Story dialogue timeline</strong><p>Add each line, assign its speaker and arrange the scene in order.</p></div><div class="dialogue-actions"><button class="dialogue-secondary" id="clearDialogueButton">Clear scene</button><button class="dialogue-primary" id="exportDialogueButton">↓ Export story TXT</button></div></div>
+  <div class="dialogue-compose">
+    <div class="dialogue-compose-head"><span class="step-number">01</span><div><h3>Add a dialogue line</h3><p>Speaker assignment uses your saved Character Studio cast.</p></div></div>
+    <label class="field-label" for="dialogueSpeaker">CHARACTER</label><select id="dialogueSpeaker" class="field-control"></select>
+    <label class="field-label" for="dialogueText">DIALOGUE</label><textarea id="dialogueText" placeholder="Type this character's dialogue..." maxlength="4000"></textarea>
+    <div class="dialogue-compose-footer"><span id="dialogueCharCount">0 / 4000</span><button class="dialogue-primary" id="addDialogueButton">＋ Add to timeline</button></div>
+  </div>
+  <div class="dialogue-timeline-head"><div><span class="section-kicker">YOUR SCENE</span><h2>Dialogue timeline</h2></div><span id="dialogueLineCount">0 lines</span></div>
+  <div class="dialogue-list" id="dialogueList"></div>
+  <div class="dialogue-footnote">This timeline saves on this device. Audio generation is not connected to this timeline yet; use Mithi AI Engine to generate speech.</div>
 </div><div class="coming-card" id="comingSoonCard"><span class="coming-icon">✳</span><h2>Coming in the next build</h2><p>This section will be connected after the voice engine foundation is ready.</p><button class="back-button" id="backToStudio">Back to Voice Studio</button></div>
       <section class="mithi-engine-card hidden" id="mithiEngineCard">
         <div class="mithi-engine-top"><div><span class="live-dot"></span><strong>Official Mithi v1 Edge · On-device AI</strong><p>10 voices · Tamil + English · WAV download · Free Apache-2.0 model</p></div><a href="https://huggingface.co/spaces/Oomni/mithi-v1-edge-demo" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div>
