@@ -21,6 +21,7 @@
       <div class="workspace-label">WORKSPACE</div>
       <nav class="main-nav" aria-label="Main navigation">
         <button class="nav-item active" data-page="studio"><span class="nav-icon">◉</span> Voice Studio</button>
+        <button class="nav-item" data-page="mithi"><span class="nav-icon">✳</span> Mithi AI Engine</button>
         <button class="nav-item" data-page="library"><span class="nav-icon">▤</span> Voice Library</button>
         <button class="nav-item" data-page="characters"><span class="nav-icon">♙</span> Character Studio</button>
         <button class="nav-item" data-page="narration"><span class="nav-icon">◖</span> Narration Studio</button>
@@ -87,7 +88,12 @@
         <div class="bottom-note"><span class="note-star">✳</span><div><strong>Made for the voices of Tamil creators.</strong><p>Build stories, characters and narration — all in one creative space.</p></div><span class="version-label">NKVS · EARLY ACCESS</span></div>
       </section>
 
-      <section class="page-content placeholder-page hidden" id="placeholderPage"><div class="eyebrow"><span class="eyebrow-line"></span> NK VOICE STATION</div><h1 id="placeholderTitle">Voice Library</h1><p id="placeholderText">Your creative workspace is being prepared.</p><div class="coming-card"><span class="coming-icon">✳</span><h2>Coming in the next build</h2><p>This section will be connected after the voice engine foundation is ready.</p><button class="back-button" id="backToStudio">Back to Voice Studio</button></div></section>
+      <section class="page-content placeholder-page hidden" id="placeholderPage"><div class="eyebrow"><span class="eyebrow-line"></span> NK VOICE STATION</div><h1 id="placeholderTitle">Voice Library</h1><p id="placeholderText">Your creative workspace is being prepared.</p><div class="coming-card" id="comingSoonCard"><span class="coming-icon">✳</span><h2>Coming in the next build</h2><p>This section will be connected after the voice engine foundation is ready.</p><button class="back-button" id="backToStudio">Back to Voice Studio</button></div>
+      <section class="mithi-engine-card hidden" id="mithiEngineCard">
+        <div class="mithi-engine-top"><div><span class="live-dot"></span><strong>Official Mithi v1 Edge · On-device AI</strong><p>10 voices · Tamil + English · WAV download · Free Apache-2.0 model</p></div><a href="https://huggingface.co/spaces/Oomni/mithi-v1-edge-demo" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div>
+        <iframe class="mithi-engine-frame" src="https://oomni-mithi-v1-edge-demo.static.hf.space/index.html" title="Official Mithi v1 Edge text to speech studio" allow="autoplay; clipboard-read; clipboard-write" loading="lazy"></iframe>
+        <p class="mithi-engine-footnote">The official Mithi engine runs in this embedded workspace. First load downloads model files to your device; keep this tab open while it loads. Generated audio is processed in your browser.</p>
+      </section></section>
     </main>
   </div>
   <div class="mobile-overlay" id="mobileOverlay"></div>
