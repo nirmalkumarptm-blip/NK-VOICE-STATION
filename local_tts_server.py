@@ -10,7 +10,7 @@ from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse\nfrom starlette.background import BackgroundTask
 from pydantic import BaseModel, Field
 
 MODEL_DIR = Path(__file__).parent / ".indic-tiny-tts-tamil"
@@ -70,7 +70,7 @@ def generate_audio(payload: TTSRequest):
             temp_path,
             media_type="audio/wav",
             filename="nk-voice-station-tamil.wav",
-            background=None,
+            background=BackgroundTask(os.unlink, temp_path),
         )
     except Exception as exc:
         raise HTTPException(status_code=500, detail=f"Audio generation failed: {exc}") from exc
