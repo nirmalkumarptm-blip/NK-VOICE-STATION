@@ -118,6 +118,7 @@ $("previewButton").addEventListener("click", () => {
 });
 const pageNames = {
   studio: ["Voice Studio", "Create a voiceover from your script."],
+  mithi: ["Mithi AI Engine", "Generate real Tamil and English AI speech with the official Mithi v1 Edge engine."],
   library: ["Voice Library", "Explore the Tamil and English voice collection."],
   characters: ["Character Studio", "Give every character a distinct, consistent voice."],
   narration: ["Narration Studio", "Create a narrator voice for stories and documentaries."],
@@ -134,6 +135,8 @@ function showPage(page) {
   $("currentSection").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderTitle").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderText").textContent = pageNames[page]?.[1] || "";
+  $("comingSoonCard").classList.toggle("hidden", page === "mithi");
+  $("mithiEngineCard").classList.toggle("hidden", page !== "mithi");
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
     item.classList.toggle("active", item.dataset.page === page);
   });
