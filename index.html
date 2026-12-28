@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090d18">
+  <meta name="description" content="NK Voice Station — a Tamil-first voice studio for creators.">
+  <title>NK VOICE STATION</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="NK Voice Station home">
+        <span class="brand-mark">NK<span>.</span></span>
+        <span class="brand-name">VOICE STATION<small>CREATOR AUDIO WORKSPACE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-page="studio"><span class="nav-icon">◉</span> Voice Studio</button>
+        <button class="nav-item" data-page="library"><span class="nav-icon">▤</span> Voice Library</button>
+        <button class="nav-item" data-page="characters"><span class="nav-icon">♙</span> Character Studio</button>
+        <button class="nav-item" data-page="narration"><span class="nav-icon">◖</span> Narration Studio</button>
+        <button class="nav-item" data-page="editor"><span class="nav-icon">≋</span> Audio Editor</button>
+      </nav>
+      <div class="workspace-label tools-label">YOUR SPACE</div>
+      <nav class="main-nav">
+        <button class="nav-item" data-page="projects"><span class="nav-icon">▣</span> My Projects</button>
+        <button class="nav-item" data-page="history"><span class="nav-icon">◷</span> History</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="free-card"><span class="free-dot"></span><div><strong>Free creator workspace</strong><small>Built for Tamil creators</small></div></div>
+        <button class="nav-item settings-item" data-page="settings"><span class="nav-icon">⚙</span> Settings</button>
+        <div class="profile-row"><div class="avatar">NK</div><div><strong>Creator</strong><small>Local workspace</small></div><span class="profile-more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="mobile-menu" id="menuButton" aria-label="Open menu">☰</button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong id="currentSection">Voice Studio</strong></div>
+        <div class="top-actions"><span class="language-chip"><span class="live-dot"></span> தமிழ் FIRST</span><button class="icon-button" title="Notifications">♧</button><div class="top-avatar">NK</div></div>
+      </header>
+
+      <section class="page-content" id="studioPage">
+        <div class="welcome-row">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> YOUR CREATIVE SOUND SPACE</div><h1>Give your words<br><span>a voice.</span></h1><p class="welcome-copy">Create expressive Tamil and English voiceovers for your next big idea.</p></div>
+          <div class="hero-art" aria-hidden="true"><div class="sound-orbit orbit-one"></div><div class="sound-orbit orbit-two"></div><div class="sound-core">NK<span>✳</span></div><div class="sound-wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        </div>
+
+        <div class="section-heading"><div><span class="section-kicker">CREATE SOMETHING</span><h2>Voice workspace</h2></div><span class="autosave"><span class="live-dot"></span> Draft saved locally</span></div>
+        <div class="studio-grid">
+          <section class="panel script-panel">
+            <div class="panel-heading"><div><span class="step-number">01</span><div><h3>Your script</h3><p>Type or paste your words below</p></div></div><span class="language-tag">தமிழ் / EN</span></div>
+            <div class="script-toolbar"><button class="tool-button active" id="tamilButton">தமிழ்</button><button class="tool-button" id="englishButton">English</button><span class="toolbar-spacer"></span><span class="word-count" id="wordCount">0 words</span></div>
+            <textarea id="scriptText" placeholder="உங்கள் கதையை இங்கே எழுதுங்கள்...&#10;&#10;Your words deserve a voice. Start typing here." maxlength="12000"></textarea>
+            <div class="script-footer"><span>Up to 12,000 characters in this workspace</span><button class="clear-button" id="clearButton">Clear text ×</button></div>
+          </section>
+
+          <section class="panel voice-panel">
+            <div class="panel-heading"><div><span class="step-number">02</span><div><h3>Choose a voice</h3><p>Find the sound for your story</p></div></div></div>
+            <label class="field-label" for="languageSelect">LANGUAGE</label>
+            <select id="languageSelect" class="field-control"><option value="ta-IN">Tamil</option><option value="en-IN">English</option></select>
+            <label class="field-label" for="accentSelect">TAMIL REGION / ACCENT</label>
+            <select id="accentSelect" class="field-control"><option>Standard Tamil</option><option>Chennai Tamil</option><option>Madurai Tamil</option><option>Kongu Tamil</option><option>Thirunelveli Tamil</option><option>Thanjavur Tamil</option><option>Sri Lankan Tamil</option><option>Jaffna Tamil</option></select>
+            <div class="voice-type-row"><button class="voice-type selected" data-gender="male"><span>♂</span> Male</button><button class="voice-type" data-gender="female"><span>♀</span> Female</button></div>
+            <label class="field-label" for="styleSelect">VOICE STYLE</label>
+            <select id="styleSelect" class="field-control"><option>Storytelling</option><option>Friendly & casual</option><option>Energetic</option><option>Deep cinematic</option><option>Documentary</option><option>News</option><option>Horror</option><option>Emotional</option><option>Gentle</option><option>Professional</option></select>
+            <div class="voice-note"><span class="note-icon">i</span><span>Voice options will appear here as supported free Tamil and English engines are added.</span></div>
+          </section>
+        </div>
+
+        <section class="panel controls-panel">
+          <div class="panel-heading"><div><span class="step-number">03</span><div><h3>Fine-tune your sound</h3><p>Adjust the delivery to match your content</p></div></div></div>
+          <div class="sliders-grid">
+            <div class="slider-field"><div class="slider-title"><label for="speedRange">Speed</label><output id="speedValue">1.0x</output></div><input id="speedRange" type="range" min="0.6" max="1.5" step="0.1" value="1"><div class="range-labels"><span>Slow</span><span>Fast</span></div></div>
+            <div class="slider-field"><div class="slider-title"><label for="pitchRange">Pitch</label><output id="pitchValue">1.0</output></div><input id="pitchRange" type="range" min="0.6" max="1.5" step="0.1" value="1"><div class="range-labels"><span>Deep</span><span>High</span></div></div>
+            <div class="slider-field"><div class="slider-title"><label for="volumeRange">Volume</label><output id="volumeValue">100%</output></div><input id="volumeRange" type="range" min="0" max="100" step="5" value="100"><div class="range-labels"><span>Low</span><span>High</span></div></div>
+          </div>
+          <div class="generate-row"><div class="format-select"><span>PREVIEW MODE</span><strong>Browser voice · device dependent</strong></div><button class="generate-button" id="previewButton"><span>▶</span> Preview voice</button></div>
+          <p class="status-message" id="statusMessage" role="status">This is a basic browser preview only. The dedicated AI voice engine is a later development step.</p>
+        </section>
+
+        <div class="bottom-note"><span class="note-star">✳</span><div><strong>Made for the voices of Tamil creators.</strong><p>Build stories, characters and narration — all in one creative space.</p></div><span class="version-label">NKVS · EARLY ACCESS</span></div>
+      </section>
+
+      <section class="page-content placeholder-page hidden" id="placeholderPage"><div class="eyebrow"><span class="eyebrow-line"></span> NK VOICE STATION</div><h1 id="placeholderTitle">Voice Library</h1><p id="placeholderText">Your creative workspace is being prepared.</p><div class="coming-card"><span class="coming-icon">✳</span><h2>Coming in the next build</h2><p>This section will be connected after the voice engine foundation is ready.</p><button class="back-button" id="backToStudio">Back to Voice Studio</button></div></section>
+    </main>
+  </div>
+  <div class="mobile-overlay" id="mobileOverlay"></div>
+  <script src="app.js"></script>
+</body>
+</html>
