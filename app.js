@@ -191,15 +191,10 @@ function saveCharacterCast() {
   try {
     localStorage.setItem(characterStorageKey, JSON.stringify(characterCast));
     $("characterCount").textContent = characterCast.length + (characterCast.length === 1 ? " character" : " characters") + " · saved";
-    if (typeof refreshDialogueSpeakers === "function") refreshDialogueSpeakers();
   } catch {
     $("characterCount").textContent = "Could not save on this device";
   }
   if (typeof refreshDialogueSpeakers === "function") refreshDialogueSpeakers();
-  return;
-/* noop */
-
-  }
 }
 function escapeCharacterText(value) {
   return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
