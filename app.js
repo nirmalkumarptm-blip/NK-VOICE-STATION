@@ -308,7 +308,7 @@ function renderDialogueLines() {
       '<div class="dialogue-line-actions">' +
         '<button type="button" data-dialogue-action="up" ' + (index === 0 ? "disabled" : "") + '>↑</button>' +
         '<button type="button" data-dialogue-action="down" ' + (index === dialogueLines.length - 1 ? "disabled" : "") + '>↓</button>' +
-        '<button type="button" data-dialogue-action="copy">Copy</button>' +
+        '<button type="button" data-dialogue-action="mithi">Send to Mithi</button><button type="button" data-dialogue-action="copy">Copy</button>' +
         '<button type="button" data-dialogue-action="remove">Delete</button>' +
       '</div></article>'
   ).join("");
@@ -352,9 +352,23 @@ $("dialogueList").addEventListener("click", async event => {
   if (action === "remove") dialogueLines.splice(index,1);
   if (action === "up" && index > 0) [dialogueLines[index-1],dialogueLines[index]] = [dialogueLines[index],dialogueLines[index-1]];
   if (action === "down" && index < dialogueLines.length-1) [dialogueLines[index+1],dialogueLines[index]] = [dialogueLines[index],dialogueLines[index+1]];
+  if (action === "mithi") {
+    const line = dialogueLines[index];
+    const engineWindow = window.open("https://oomni-mithi-v1-edge-demo.static.hf.space/index.html", "_blank", "noopener");
+    try {
+      await navigator.clipboard.writeText(line.text);
+      button.textContent = "Text copied";
+      $("dialogueLineCount").textContent = "Copied " + line.speakerName + " dialogue. In Mithi, choose " + line.voice + " (" + line.gender + ") and paste the text.";
+    } catch {
+      button.textContent = "Copy blocked";
+      $("dialogueLineCount").textContent = "Clipboard permission blocked. Use Copy, then open Mithi and paste manually.";
+    }
+    if (!engineWindow) $("dialogueLineCount").textContent += " Allow pop-ups to open Mithi automatically.";
+    return;
+  }
   if (action === "copy") {
     const line = dialogueLines[index];
-    const copyText = line.speakerName + ": " + line.text;
+    const copyText = line.text;
     try {
       await navigator.clipboard.writeText(copyText);
       button.textContent = "Copied";
