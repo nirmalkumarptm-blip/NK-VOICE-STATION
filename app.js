@@ -136,10 +136,11 @@ function showPage(page) {
   $("currentSection").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderTitle").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderText").textContent = pageNames[page]?.[1] || "";
-  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library" || page === "characters" || page === "dialogue");
+  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library" || page === "characters" || page === "dialogue" || page === "narration");
   $("voiceLibraryContent").classList.toggle("hidden", page !== "library");
   $("characterStudio").classList.toggle("hidden", page !== "characters");
   $("dialogueStudio").classList.toggle("hidden", page !== "dialogue");
+  $("narrationStudio").classList.toggle("hidden", page !== "narration");
   $("mithiEngineCard").classList.toggle("hidden", page !== "mithi");
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
     item.classList.toggle("active", item.dataset.page === page);
@@ -440,6 +441,83 @@ $("exportDialogueButton").addEventListener("click", () => {
   link.remove();
   URL.revokeObjectURL(url);
 });
+
+/* Narration Studio: independent narrator profile and script workspace */
+const narratorStorageKey = "nkvs_narration_setup_v1";
+function loadNarratorSetup() {
+  try { return JSON.parse(localStorage.getItem(narratorStorageKey)) || {}; }
+  catch { return {}; }
+}
+function saveNarratorSetup(showMessage = true) {
+  const setup = {
+    gender: $("narratorGender").value,
+    type: $("narratorType").value,
+    accent: $("narratorAccent").value,
+    speed: $("narratorSpeed").value,
+    volume: $("narratorVolume").value
+  };
+  try {
+    localStorage.setItem(narratorStorageKey, JSON.stringify(setup));
+    if (showMessage) $("narrationStatus").textContent = "Narrator setup saved on this device.";
+  } catch {
+    $("narrationStatus").textContent = "Could not save this setup in browser storage.";
+  }
+}
+const savedNarratorSetup = loadNarratorSetup();
+$("narratorGender").value = savedNarratorSetup.gender || "male";
+$("narratorType").value = savedNarratorSetup.type || "Deep cinematic";
+$("narratorAccent").value = savedNarratorSetup.accent || "Standard Tamil";
+$("narratorSpeed").value = savedNarratorSetup.speed || "1";
+$("narratorVolume").value = savedNarratorSetup.volume || "100";
+function updateNarratorControls() {
+  $("narratorSpeedValue").textContent = Number($("narratorSpeed").value).toFixed(1) + "x";
+  $("narratorVolumeValue").textContent = $("narratorVolume").value + "%";
+}
+function updateNarrationCount() {
+  $("narrationCharCount").textContent = $("narrationText").value.length + " / 12000";
+}
+["narratorGender","narratorType","narratorAccent","narratorSpeed","narratorVolume"].forEach(id => {
+  $(id).addEventListener("change", () => { updateNarratorControls(); saveNarratorSetup(false); });
+  $(id).addEventListener("input", () => { updateNarratorControls(); saveNarratorSetup(false); });
+});
+$("narrationText").addEventListener("input", updateNarrationCount);
+$("clearNarrationButton").addEventListener("click", () => {
+  $("narrationText").value = "";
+  updateNarrationCount();
+  $("narrationText").focus();
+});
+$("saveNarratorPresetButton").addEventListener("click", () => saveNarratorSetup(true));
+async function copyNarrationText() {
+  const text = $("narrationText").value.trim();
+  if (!text) {
+    $("narrationStatus").textContent = "First enter your narration script.";
+    return false;
+  }
+  try {
+    await navigator.clipboard.writeText(text);
+    $("narrationStatus").textContent = "Narration script copied. Paste it into Mithi AI Engine.";
+    return true;
+  } catch {
+    $("narrationStatus").textContent = "Clipboard access was blocked. Use Copy script again or select the text manually.";
+    return false;
+  }
+}
+$("copyNarrationButton").addEventListener("click", copyNarrationText);
+$("sendNarrationToMithiButton").addEventListener("click", async () => {
+  const text = $("narrationText").value.trim();
+  if (!text) {
+    $("narrationStatus").textContent = "First enter your narration script.";
+    return;
+  }
+  window.open("https://oomni-mithi-v1-edge-demo.static.hf.space/index.html", "_blank", "noopener");
+  const copied = await copyNarrationText();
+  if (copied) {
+    $("narrationStatus").textContent = "Copied. In Mithi, choose a " + $("narratorGender").value + " voice that matches " + $("narratorType").value + ", then paste and generate. Accent and speed settings are saved here but are not automatically applied inside Mithi.";
+  }
+});
+updateNarratorControls();
+updateNarrationCount();
+
 refreshDialogueSpeakers();
 renderDialogueLines();
 
