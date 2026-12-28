@@ -66,6 +66,11 @@ function stopPreview() {
 }
 
 $("previewButton").addEventListener("click", () => {
+  if (activePreview || window.speechSynthesis?.speaking) {
+    stopPreview();
+    statusMessage.textContent = "Preview stopped.";
+    return;
+  }
   const text = scriptText.value.trim();
   if (!text) {
     statusMessage.textContent = "First, type or paste a script to preview.";
@@ -111,10 +116,6 @@ $("previewButton").addEventListener("click", () => {
   $("previewButton").innerHTML = "Preparing preview…";
   window.speechSynthesis.speak(utterance);
 });
-$("previewButton").addEventListener("click", () => {
-  if (activePreview) stopPreview();
-});
-
 const pageNames = {
   studio: ["Voice Studio", "Create a voiceover from your script."],
   library: ["Voice Library", "Explore the Tamil and English voice collection."],
