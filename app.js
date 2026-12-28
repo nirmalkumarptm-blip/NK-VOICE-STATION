@@ -121,6 +121,7 @@ const pageNames = {
   mithi: ["Mithi AI Engine", "Generate real Tamil and English AI speech with the official Mithi v1 Edge engine."],
   library: ["Voice Library", "Explore the Tamil and English voice collection."],
   characters: ["Character Studio", "Give every character a distinct, consistent voice."],
+  dialogue: ["Multi-Character Dialogue", "Build a scene line by line and assign every line to a saved character."],
   narration: ["Narration Studio", "Create a narrator voice for stories and documentaries."],
   editor: ["Audio Editor", "Arrange and refine your generated audio."],
   projects: ["My Projects", "Continue working on your saved creator projects."],
@@ -135,9 +136,10 @@ function showPage(page) {
   $("currentSection").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderTitle").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderText").textContent = pageNames[page]?.[1] || "";
-  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library" || page === "characters");
+  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library" || page === "characters" || page === "dialogue");
   $("voiceLibraryContent").classList.toggle("hidden", page !== "library");
   $("characterStudio").classList.toggle("hidden", page !== "characters");
+  $("dialogueStudio").classList.toggle("hidden", page !== "dialogue");
   $("mithiEngineCard").classList.toggle("hidden", page !== "mithi");
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
     item.classList.toggle("active", item.dataset.page === page);
@@ -189,8 +191,14 @@ function saveCharacterCast() {
   try {
     localStorage.setItem(characterStorageKey, JSON.stringify(characterCast));
     $("characterCount").textContent = characterCast.length + (characterCast.length === 1 ? " character" : " characters") + " · saved";
+    if (typeof refreshDialogueSpeakers === "function") refreshDialogueSpeakers();
   } catch {
     $("characterCount").textContent = "Could not save on this device";
+  }
+  if (typeof refreshDialogueSpeakers === "function") refreshDialogueSpeakers();
+  return;
+/* noop */
+
   }
 }
 function escapeCharacterText(value) {
@@ -253,6 +261,146 @@ $("addCharacterButton").addEventListener("click", () => {
   saveCharacterCast();
 });
 renderCharacterCast();
+
+
+/* Multi-character dialogue timeline */
+const dialogueStorageKey = "nkvs_dialogue_timeline_v1";
+let dialogueLines = loadDialogueLines();
+function loadDialogueLines() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(dialogueStorageKey));
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+function saveDialogueLines() {
+  try {
+    localStorage.setItem(dialogueStorageKey, JSON.stringify(dialogueLines));
+    $("dialogueLineCount").textContent = dialogueLines.length + (dialogueLines.length === 1 ? " line" : " lines") + " · saved";
+  } catch {
+    $("dialogueLineCount").textContent = "Local save unavailable";
+  }
+}
+function refreshDialogueSpeakers() {
+  const select = $("dialogueSpeaker");
+  const previous = select.value;
+  if (!characterCast.length) {
+    select.innerHTML = '<option value="">Add characters in Character Studio first</option>';
+    select.disabled = true;
+    return;
+  }
+  select.disabled = false;
+  select.innerHTML = characterCast.map((character,index) =>
+    '<option value="' + index + '">' + escapeCharacterText(character.name || ("Character " + (index + 1))) +
+    ' · ' + escapeCharacterText(character.role || "Custom") + ' · ' + escapeCharacterText(character.voice || "Unassigned") + '</option>'
+  ).join("");
+  if (previous !== "" && Number(previous) < characterCast.length) select.value = previous;
+}
+function renderDialogueLines() {
+  const host = $("dialogueList");
+  $("dialogueLineCount").textContent = dialogueLines.length + (dialogueLines.length === 1 ? " line" : " lines");
+  if (!dialogueLines.length) {
+    host.innerHTML = '<div class="dialogue-empty">Your scene is empty. Add the first character dialogue above.</div>';
+    return;
+  }
+  host.innerHTML = dialogueLines.map((line,index) =>
+    '<article class="dialogue-line" data-dialogue-index="' + index + '">' +
+      '<div class="dialogue-line-number">' + String(index + 1).padStart(2,"0") + '</div>' +
+      '<div><div class="dialogue-line-speaker">' + escapeCharacterText(line.speakerName) + '</div>' +
+      '<div class="dialogue-line-meta">' + escapeCharacterText(line.voice) + ' · ' + escapeCharacterText(line.gender) + ' · ' + escapeCharacterText(line.accent) + ' · ' + escapeCharacterText(line.style) + '</div>' +
+      '<div class="dialogue-line-text">' + escapeCharacterText(line.text) + '</div></div>' +
+      '<div class="dialogue-line-actions">' +
+        '<button type="button" data-dialogue-action="up" ' + (index === 0 ? "disabled" : "") + '>↑</button>' +
+        '<button type="button" data-dialogue-action="down" ' + (index === dialogueLines.length - 1 ? "disabled" : "") + '>↓</button>' +
+        '<button type="button" data-dialogue-action="copy">Copy</button>' +
+        '<button type="button" data-dialogue-action="remove">Delete</button>' +
+      '</div></article>'
+  ).join("");
+}
+$("dialogueText").addEventListener("input", () => {
+  $("dialogueCharCount").textContent = $("dialogueText").value.length + " / 4000";
+});
+$("addDialogueButton").addEventListener("click", () => {
+  const text = $("dialogueText").value.trim();
+  if (!text) {
+    $("dialogueText").focus();
+    $("dialogueCharCount").textContent = "Enter dialogue text first";
+    return;
+  }
+  if (!characterCast.length) {
+    $("dialogueCharCount").textContent = "Add a character in Character Studio first";
+    return;
+  }
+  const character = characterCast[Number($("dialogueSpeaker").value)] || characterCast[0];
+  dialogueLines.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2,7),
+    speakerName: character.name || "Character",
+    role: character.role || "Custom",
+    gender: character.gender || "male",
+    voice: character.voice || "Unassigned",
+    accent: character.accent || "Standard Tamil",
+    style: character.style || "Natural",
+    text
+  });
+  $("dialogueText").value = "";
+  $("dialogueCharCount").textContent = "0 / 4000";
+  renderDialogueLines();
+  saveDialogueLines();
+});
+$("dialogueList").addEventListener("click", async event => {
+  const button = event.target.closest("[data-dialogue-action]");
+  if (!button) return;
+  const card = button.closest("[data-dialogue-index]");
+  const index = Number(card.dataset.dialogueIndex);
+  const action = button.dataset.dialogueAction;
+  if (action === "remove") dialogueLines.splice(index,1);
+  if (action === "up" && index > 0) [dialogueLines[index-1],dialogueLines[index]] = [dialogueLines[index],dialogueLines[index-1]];
+  if (action === "down" && index < dialogueLines.length-1) [dialogueLines[index+1],dialogueLines[index]] = [dialogueLines[index],dialogueLines[index+1]];
+  if (action === "copy") {
+    const line = dialogueLines[index];
+    const copyText = line.speakerName + ": " + line.text;
+    try {
+      await navigator.clipboard.writeText(copyText);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Select & copy";
+      const selection = window.getSelection();
+      const range = document.createRange();
+      range.selectNodeContents(card.querySelector(".dialogue-line-text"));
+      selection.removeAllRanges();
+      selection.addRange(range);
+    }
+    return;
+  }
+  renderDialogueLines();
+  saveDialogueLines();
+});
+$("clearDialogueButton").addEventListener("click", () => {
+  if (!dialogueLines.length) return;
+  if (!window.confirm("Clear all dialogue lines in this scene?")) return;
+  dialogueLines = [];
+  renderDialogueLines();
+  saveDialogueLines();
+});
+$("exportDialogueButton").addEventListener("click", () => {
+  if (!dialogueLines.length) {
+    $("dialogueLineCount").textContent = "Add dialogue before exporting";
+    return;
+  }
+  const storyText = dialogueLines.map(line => line.speakerName + ": " + line.text).join("\n\n");
+  const blob = new Blob([storyText], {type:"text/plain;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "nk-voice-station-dialogue.txt";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  URL.revokeObjectURL(url);
+});
+refreshDialogueSpeakers();
+renderDialogueLines();
 
 window.speechSynthesis?.getVoices();
 updateWordCount();
