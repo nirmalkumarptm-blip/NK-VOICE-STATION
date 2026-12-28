@@ -135,7 +135,8 @@ function showPage(page) {
   $("currentSection").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderTitle").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderText").textContent = pageNames[page]?.[1] || "";
-  $("comingSoonCard").classList.toggle("hidden", page === "mithi");
+  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library");
+  $("voiceLibraryContent").classList.toggle("hidden", page !== "library");
   $("mithiEngineCard").classList.toggle("hidden", page !== "mithi");
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
     item.classList.toggle("active", item.dataset.page === page);
@@ -147,6 +148,7 @@ document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
   item.addEventListener("click", () => showPage(item.dataset.page));
 });
 $("backToStudio").addEventListener("click", () => showPage("studio"));
+$("openMithiFromLibrary").addEventListener("click", () => showPage("mithi"));
 
 const sidebar = $("sidebar");
 const overlay = $("mobileOverlay");
