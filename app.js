@@ -135,7 +135,7 @@ function showPage(page) {
   $("currentSection").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderTitle").textContent = pageNames[page]?.[0] || "Voice Studio";
   $("placeholderText").textContent = pageNames[page]?.[1] || "";
-  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library");
+  $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library" || page === "characters");
   $("voiceLibraryContent").classList.toggle("hidden", page !== "library");
   $("characterStudio").classList.toggle("hidden", page !== "characters");
   $("mithiEngineCard").classList.toggle("hidden", page !== "mithi");
@@ -171,7 +171,7 @@ const styleOptions = ["Natural","Storytelling","Friendly","Energetic","Deep cine
 const maleVoiceOptions = ["Satvik","Anirban","Nakul","Vasant","Siddhant"];
 const femaleVoiceOptions = ["Charvi","Ahana","Vaidehi","Malini","Jahnavi"];
 const defaultCast = [
-  {name:"Hero",role:"Hero",gender:"male",voice:"Satvik",accent:"Standard Tamil",style:"Cinematic"},
+  {name:"Hero",role:"Hero",gender:"male",voice:"Satvik",accent:"Standard Tamil",style:"Deep cinematic"},
   {name:"Heroine",role:"Heroine",gender:"female",voice:"Charvi",accent:"Standard Tamil",style:"Emotional"},
   {name:"Villain",role:"Villain",gender:"male",voice:"Nakul",accent:"Chennai Tamil",style:"Deep cinematic"}
 ];
