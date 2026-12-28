@@ -354,7 +354,7 @@ $("dialogueList").addEventListener("click", async event => {
   if (action === "down" && index < dialogueLines.length-1) [dialogueLines[index+1],dialogueLines[index]] = [dialogueLines[index],dialogueLines[index+1]];
   if (action === "mithi") {
     const line = dialogueLines[index];
-    const engineWindow = window.open("https://oomni-mithi-v1-edge-demo.static.hf.space/index.html", "_blank", "noopener");
+    window.open("https://oomni-mithi-v1-edge-demo.static.hf.space/index.html", "_blank", "noopener");
     try {
       await navigator.clipboard.writeText(line.text);
       button.textContent = "Text copied";
@@ -363,7 +363,6 @@ $("dialogueList").addEventListener("click", async event => {
       button.textContent = "Copy blocked";
       $("dialogueLineCount").textContent = "Clipboard permission blocked. Use Copy, then open Mithi and paste manually.";
     }
-    if (!engineWindow) $("dialogueLineCount").textContent += " Allow pop-ups to open Mithi automatically.";
     return;
   }
   if (action === "copy") {
