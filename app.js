@@ -137,6 +137,7 @@ function showPage(page) {
   $("placeholderText").textContent = pageNames[page]?.[1] || "";
   $("comingSoonCard").classList.toggle("hidden", page === "mithi" || page === "library");
   $("voiceLibraryContent").classList.toggle("hidden", page !== "library");
+  $("characterStudio").classList.toggle("hidden", page !== "characters");
   $("mithiEngineCard").classList.toggle("hidden", page !== "mithi");
   document.querySelectorAll(".nav-item[data-page]").forEach((item) => {
     item.classList.toggle("active", item.dataset.page === page);
@@ -161,6 +162,97 @@ $("menuButton").addEventListener("click", () => {
   overlay.classList.toggle("show");
 });
 overlay.addEventListener("click", closeMobileMenu);
+
+
+/* Character Studio: persistent local cast and per-character voice settings */
+const characterStorageKey = "nkvs_character_cast_v1";
+const accentOptions = ["Standard Tamil","Chennai Tamil","Madurai Tamil","Kongu Tamil","Thirunelveli Tamil","Thanjavur Tamil","Sri Lankan Tamil","Jaffna Tamil","English"];
+const styleOptions = ["Natural","Storytelling","Friendly","Energetic","Deep cinematic","Documentary","Horror","Emotional","Sad","Happy","Angry","Whispering","Professional"];
+const maleVoiceOptions = ["Satvik","Anirban","Nakul","Vasant","Siddhant"];
+const femaleVoiceOptions = ["Charvi","Ahana","Vaidehi","Malini","Jahnavi"];
+const defaultCast = [
+  {name:"Hero",role:"Hero",gender:"male",voice:"Satvik",accent:"Standard Tamil",style:"Cinematic"},
+  {name:"Heroine",role:"Heroine",gender:"female",voice:"Charvi",accent:"Standard Tamil",style:"Emotional"},
+  {name:"Villain",role:"Villain",gender:"male",voice:"Nakul",accent:"Chennai Tamil",style:"Deep cinematic"}
+];
+let characterCast = loadCharacterCast();
+
+function loadCharacterCast() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(characterStorageKey));
+    return Array.isArray(saved) ? saved : defaultCast.map(item => ({...item}));
+  } catch {
+    return defaultCast.map(item => ({...item}));
+  }
+}
+function saveCharacterCast() {
+  try {
+    localStorage.setItem(characterStorageKey, JSON.stringify(characterCast));
+    $("characterCount").textContent = characterCast.length + (characterCast.length === 1 ? " character" : " characters") + " · saved";
+  } catch {
+    $("characterCount").textContent = "Could not save on this device";
+  }
+}
+function escapeCharacterText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
+}
+function makeOptions(items, selected) {
+  return items.map(item => '<option value="' + escapeCharacterText(item) + '"' + (item === selected ? " selected" : "") + '>' + escapeCharacterText(item) + '</option>').join("");
+}
+function renderCharacterCast() {
+  const host = $("characterList");
+  $("characterCount").textContent = characterCast.length + (characterCast.length === 1 ? " character" : " characters");
+  if (!characterCast.length) {
+    host.innerHTML = '<div class="character-empty">No characters yet. Select “Add character” to create your cast.</div>';
+    return;
+  }
+  host.innerHTML = characterCast.map((character, index) => {
+    const voices = character.gender === "female" ? femaleVoiceOptions : maleVoiceOptions;
+    if (!voices.includes(character.voice)) character.voice = voices[0];
+    return '<article class="character-card" data-character-index="' + index + '">' +
+      '<div class="character-card-head"><div><strong>Character ' + String(index + 1).padStart(2,"0") + '</strong><span> · ' + escapeCharacterText(character.role || "Custom") + '</span></div>' +
+      '<button class="remove-character" type="button" data-remove-character="' + index + '">Remove</button></div>' +
+      '<div class="character-fields">' +
+      '<div class="character-field"><label>CHARACTER NAME</label><input data-character-field="name" value="' + escapeCharacterText(character.name) + '" maxlength="40" placeholder="Enter name"></div>' +
+      '<div class="character-field"><label>ROLE</label><select data-character-field="role">' + makeOptions(["Hero","Heroine","Villain","Friend","Father","Mother","Narrator","Custom"],character.role) + '</select></div>' +
+      '<div class="character-field"><label>VOICE GENDER</label><select data-character-field="gender">' + makeOptions(["male","female"],character.gender) + '</select></div>' +
+      '<div class="character-field"><label>ASSIGNED VOICE</label><select data-character-field="voice">' + makeOptions(voices,character.voice) + '</select></div>' +
+      '<div class="character-field"><label>REGIONAL ACCENT</label><select data-character-field="accent">' + makeOptions(accentOptions,character.accent) + '</select></div>' +
+      '<div class="character-field"><label>DELIVERY STYLE</label><select data-character-field="style">' + makeOptions(styleOptions,character.style) + '</select></div>' +
+      '</div></article>';
+  }).join("");
+}
+$("characterList").addEventListener("change", event => {
+  const field = event.target.dataset.characterField;
+  if (!field) return;
+  const card = event.target.closest("[data-character-index]");
+  const index = Number(card.dataset.characterIndex);
+  characterCast[index][field] = event.target.value;
+  if (field === "gender") {
+    characterCast[index].voice = event.target.value === "female" ? femaleVoiceOptions[0] : maleVoiceOptions[0];
+    renderCharacterCast();
+  }
+  saveCharacterCast();
+});
+$("characterList").addEventListener("input", event => {
+  if (event.target.dataset.characterField !== "name") return;
+  const index = Number(event.target.closest("[data-character-index]").dataset.characterIndex);
+  characterCast[index].name = event.target.value;
+  saveCharacterCast();
+});
+$("characterList").addEventListener("click", event => {
+  const button = event.target.closest("[data-remove-character]");
+  if (!button) return;
+  characterCast.splice(Number(button.dataset.removeCharacter), 1);
+  renderCharacterCast();
+  saveCharacterCast();
+});
+$("addCharacterButton").addEventListener("click", () => {
+  characterCast.push({name:"New Character",role:"Custom",gender:"male",voice:"Satvik",accent:"Standard Tamil",style:"Natural"});
+  renderCharacterCast();
+  saveCharacterCast();
+});
+renderCharacterCast();
 
 window.speechSynthesis?.getVoices();
 updateWordCount();
