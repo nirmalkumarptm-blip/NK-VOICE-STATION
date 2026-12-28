@@ -355,14 +355,12 @@ $("dialogueList").addEventListener("click", async event => {
   if (action === "down" && index < dialogueLines.length-1) [dialogueLines[index+1],dialogueLines[index]] = [dialogueLines[index],dialogueLines[index+1]];
   if (action === "mithi") {
     const line = dialogueLines[index];
-    window.open("https://oomni-mithi-v1-edge-demo.static.hf.space/index.html", "_blank", "noopener");
+    showPage("mithi");
     try {
       await navigator.clipboard.writeText(line.text);
-      button.textContent = "Text copied";
-      $("dialogueLineCount").textContent = "Copied " + line.speakerName + " dialogue. In Mithi, choose " + line.voice + " (" + line.gender + ") and paste the text.";
+      $("dialogueLineCount").textContent = "Copied " + line.speakerName + " dialogue. Paste it into the Mithi panel inside NK VOICE STATION and generate here.";
     } catch {
-      button.textContent = "Copy blocked";
-      $("dialogueLineCount").textContent = "Clipboard permission blocked. Use Copy, then open Mithi and paste manually.";
+      $("dialogueLineCount").textContent = "Clipboard permission blocked. Mithi is open inside NK VOICE STATION; copy this line and paste it there.";
     }
     return;
   }
@@ -495,7 +493,7 @@ async function copyNarrationText() {
   }
   try {
     await navigator.clipboard.writeText(text);
-    $("narrationStatus").textContent = "Narration script copied. Paste it into Mithi AI Engine.";
+    $("narrationStatus").textContent = "Narration script copied. Open the Mithi panel inside NK VOICE STATION and paste it there.";
     return true;
   } catch {
     $("narrationStatus").textContent = "Clipboard access was blocked. Use Copy script again or select the text manually.";
@@ -509,10 +507,10 @@ $("sendNarrationToMithiButton").addEventListener("click", async () => {
     $("narrationStatus").textContent = "First enter your narration script.";
     return;
   }
-  window.open("https://oomni-mithi-v1-edge-demo.static.hf.space/index.html", "_blank", "noopener");
+  showPage("mithi");
   const copied = await copyNarrationText();
   if (copied) {
-    $("narrationStatus").textContent = "Copied. In Mithi, choose a " + $("narratorGender").value + " voice that matches " + $("narratorType").value + ", then paste and generate. Accent and speed settings are saved here but are not automatically applied inside Mithi.";
+    $("narrationStatus").textContent = "Copied. Paste the script into the Mithi panel inside NK VOICE STATION and generate here. Choose a " + $("narratorGender").value + " voice that matches " + $("narratorType").value + ". Accent and speed settings are saved here but are not automatically applied inside Mithi.";
   }
 });
 updateNarratorControls();
