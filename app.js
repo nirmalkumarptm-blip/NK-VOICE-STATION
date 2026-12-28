@@ -116,6 +116,42 @@ $("previewButton").addEventListener("click", () => {
   $("previewButton").innerHTML = "Preparing preview…";
   window.speechSynthesis.speak(utterance);
 });
+let tinyAudioUrl = null;
+$("tinyGenerateButton").addEventListener("click", async () => {
+  const text = scriptText.value.trim();
+  const status = $("tinyStatus");
+  const button = $("tinyGenerateButton");
+  if (!text) { status.textContent = "First, enter Tamil text in Your script."; scriptText.focus(); return; }
+  if (!/[\\u0B80-\\u0BFF]/.test(text)) { status.textContent = "Indic Tiny TTS Tamil expects Tamil-script text."; return; }
+  button.disabled = true;
+  button.textContent = "Generating…";
+  status.textContent = "Connecting to your local Tamil voice engine…";
+  try {
+    const response = await fetch("http://127.0.0.1:8765/tts", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, voice: $("tinyVoiceSelect").value })
+    });
+    if (!response.ok) {
+      const detail = await response.text();
+      throw new Error(detail || "Local engine returned an error.");
+    }
+    const audioBlob = await response.blob();
+    if (tinyAudioUrl) URL.revokeObjectURL(tinyAudioUrl);
+    tinyAudioUrl = URL.createObjectURL(audioBlob);
+    $("tinyAudioPlayer").src = tinyAudioUrl;
+    $("tinyAudioPlayer").classList.remove("hidden");
+    $("tinyDownloadLink").href = tinyAudioUrl;
+    $("tinyDownloadLink").classList.remove("hidden");
+    status.textContent = "Tamil audio generated locally. Play it or download the WAV file.";
+  } catch (error) {
+    status.textContent = "Could not reach local engine. Follow LOCAL_TTS_SETUP.md and start run-local-tts.bat. Details: " + error.message;
+  } finally {
+    button.disabled = false;
+    button.textContent = "Generate Tamil audio";
+  }
+});
+
 const pageNames = {
   studio: ["Voice Studio", "Create a voiceover from your script."],
   mithi: ["Mithi AI Engine", "Generate real Tamil and English AI speech with the official Mithi v1 Edge engine."],
