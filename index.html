@@ -104,6 +104,31 @@
   <div class="dialogue-timeline-head"><div><span class="section-kicker">YOUR SCENE</span><h2>Dialogue timeline</h2></div><span id="dialogueLineCount">0 lines</span></div>
   <div class="dialogue-list" id="dialogueList"></div>
   <div class="dialogue-footnote">This timeline saves on this device. “Send to Mithi” copies a line and opens the engine; choose the displayed character voice there, then paste and generate. Fully automatic audio generation is not connected yet.</div>
+</div><div class="narration-studio hidden" id="narrationStudio">
+  <div class="narration-intro"><div><span class="live-dot"></span><strong>Dedicated narrator workspace</strong><p>Keep narration separate from character dialogue. Save your narrator setup on this device.</p></div><span class="narration-tag">NARRATOR MODE</span></div>
+  <div class="narration-grid">
+    <section class="narration-panel">
+      <div class="narration-panel-title"><span class="step-number">01</span><div><h3>Your narration script</h3><p>Paste your story, documentary or intro narration.</p></div></div>
+      <label class="field-label" for="narrationText">NARRATION TEXT</label>
+      <textarea id="narrationText" maxlength="12000" placeholder="உங்கள் narration-ஐ இங்கே எழுதுங்கள்..."></textarea>
+      <div class="narration-text-footer"><span id="narrationCharCount">0 / 12000</span><button type="button" id="clearNarrationButton">Clear text</button></div>
+    </section>
+    <section class="narration-panel">
+      <div class="narration-panel-title"><span class="step-number">02</span><div><h3>Choose narrator direction</h3><p>Set the delivery style and regional sound.</p></div></div>
+      <label class="field-label" for="narratorGender">NARRATOR VOICE</label>
+      <select id="narratorGender" class="field-control"><option value="male">Male narrator</option><option value="female">Female narrator</option></select>
+      <label class="field-label" for="narratorType">NARRATION TYPE</label>
+      <select id="narratorType" class="field-control"><option>Deep cinematic</option><option>Documentary</option><option>Horror storyteller</option><option>Emotional storyteller</option><option>Calm storyteller</option><option>News narrator</option><option>Warm audiobook</option><option>Energetic explainer</option></select>
+      <label class="field-label" for="narratorAccent">LANGUAGE / ACCENT</label>
+      <select id="narratorAccent" class="field-control"><option value="Standard Tamil">Standard Tamil</option><option>Chennai Tamil</option><option>Madurai Tamil</option><option>Kongu Tamil</option><option>Thirunelveli Tamil</option><option>Thanjavur Tamil</option><option>Sri Lankan Tamil</option><option>Jaffna Tamil</option><option>English</option></select>
+      <label class="field-label" for="narratorSpeed">NARRATION SPEED <output id="narratorSpeedValue">1.0x</output></label>
+      <input class="narration-range" id="narratorSpeed" type="range" min="0.7" max="1.3" step="0.1" value="1">
+      <label class="field-label" for="narratorVolume">NARRATION VOLUME <output id="narratorVolumeValue">100%</output></label>
+      <input class="narration-range" id="narratorVolume" type="range" min="0" max="100" step="5" value="100">
+    </section>
+  </div>
+  <div class="narration-actions"><button class="dialogue-secondary" type="button" id="saveNarratorPresetButton">Save narrator setup</button><button class="dialogue-secondary" type="button" id="copyNarrationButton">Copy script</button><button class="dialogue-primary" type="button" id="sendNarrationToMithiButton">Open Mithi &amp; copy script ↗</button></div>
+  <p class="narration-status" id="narrationStatus" role="status">Narration setup is stored in this browser. Audio generation happens in Mithi; choose a matching voice and paste the copied script there.</p>
 </div><div class="coming-card" id="comingSoonCard"><span class="coming-icon">✳</span><h2>Coming in the next build</h2><p>This section will be connected after the voice engine foundation is ready.</p><button class="back-button" id="backToStudio">Back to Voice Studio</button></div>
       <section class="mithi-engine-card hidden" id="mithiEngineCard">
         <div class="mithi-engine-top"><div><span class="live-dot"></span><strong>Official Mithi v1 Edge · On-device AI</strong><p>10 voices · Tamil + English · WAV download · Free Apache-2.0 model</p></div><a href="https://huggingface.co/spaces/Oomni/mithi-v1-edge-demo" target="_blank" rel="noopener noreferrer">Open separately ↗</a></div>
